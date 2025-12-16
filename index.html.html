@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dribbble-Discover the World's Top designers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="shortcut icon" href="image/favicon-32x32.png"  type="image/x-icon">
+        <style>
+            .over{
+                overflow: auto;
+                /* scrollbar-width: none; */
+            }
+            /* .over::-webkit-scrollbar{
+                display: none;
+            } */
+            body {
+                overflow-x: hidden;
+            }
+            /* .dropdown-toggle::after{
+                content: url(image/ep--arrow-down.svg);
+                border: none;
+                outline: none;
+                display: inline-flex;
+            } */
+             .carousel-container{
+                overflow: hidden;
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            .carousel-container:hover .carousel-track {
+                animation-play-state: paused;
+            }
+            .carousel-track{
+                display: flex;
+                animation: horizontal 20s linear infinite;
+            }
+            .carousel-track img{
+                width: 20vw;
+                margin-right: 20px;
+                flex-shrink: 0;
+            }
+            @keyframes horizontal {
+                0%{
+                    transform: translateX(0);
+                }
+                100%{
+                    transform: translateX(-50%);
+                }
+            }
+            .exploredrop a:hover{
+                opacity: 0.5 !important;
+                background-color: transparent !important;
+            }
+            .dropdown-link{
+                text-decoration: none;
+                color: black;
+            }
+            .hiredorp a:hover{
+                border-radius: 10px;
+            }
+            .video-container video{
+                position: absolute;
+                width: 100%;
+                height: auto;
+                transition: media 1s linear;
+
+            }
+            @keyframes media {
+                0%{
+                    transform: translateY(0) scale(1);
+                }
+                100%{
+                    transform: translateY(-20px) scale(1);
+                    opacity: 0;
+                }
+            }
+            .fade-in {
+                opacity: 1;
+                z-index: 2;
+            }
+            .fade-out{
+                opacity: 0;
+                z-index: 1;
+            }
+            input[name="tab"]{
+                display: none;
+            }
+            .tabs{
+                flex-wrap: wrap;
+            }
+            .tabs label{
+                padding: 5px 10px;
+                font-size: smaller;
+                font-weight: bold;
+                border: 1px solid #dcdcdc;
+                cursor: pointer;
+                transition: 0.5s;
+            }
+            #shots:checked~.tabs label[for="shots"],
+             #designers:checked~.tabs label[for="designers"],
+             #services:checked~.tabs label[for="services"]{
+                background-color: white;
+                color: black;
+                border-color: white;
+                filter: invert(1);
+            }
+            .search-box{
+                border-radius: 20px;
+                background-color: #dcdcdc;
+                width: auto;
+                display: flex;
+                justify-content: space-between;
+                border: none;
+                max-width: 100%;
+                overflow: hidden;
+            }
+            .search-box:hover{
+                background-color: white;
+                outline: 1px solid #ea4c89;
+            }
+            .search-box input{
+                border: none;
+                outline: none;
+                background-color: inherit;
+                box-shadow: none;
+                flex: 1;
+                background-color: transparent;
+                width: 30vw;
+                max-width: 100%;
+                border-radius: 20px;
+            }
+            .search-box input:focus{
+                outline: none;
+                border: none;
+            }
+            .search-box input:hover{
+                background-color: transparent;
+            }
+            .search-box button{
+                background-color: #ea4c89;
+                border: none;
+            }
+            .sub{
+                display: none;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+             #shots:checked~.subtexts .shots-sub{
+                display: block;
+             }
+             #designers:checked~.subtexts .designers-sub{
+                display: block;
+             } 
+             #services:checked~.subtexts .services-sub{
+                display: block;
+             }
+             .hiring {
+                position: relative;
+                width: auto;
+            }
+            .hiring-badge {
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                font-size: 10px;
+                background-color: #ea4c89;
+                padding: 4px 8px;
+            }
+            .footer1 {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .line-mid {
+                flex-wrap: wrap;
+            }
+            .motherdiv-card {
+                padding: 0 1rem;
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 100%;
+            }
+            .motherdiv-card .card {
+                width: 100%;
+                border: none;
+                outline: none;
+            }
+            .overlay{
+                position: absolute;
+                border-radius: 10px;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 60px;
+                background: linear-gradient(rgba(0,0,0,0.5));
+                opacity: 0;
+                transition: 0.3s ease;
+                color: white;
+                font-size: 16px;
+            }
+            .card:hover .overlay{
+                opacity: 1;
+            }
+            .card-img-top{
+                border-radius: 20px;
+            }
+            @media (max-width: 576px) {
+                .motherdiv-card .row {
+                    margin-left: 0;
+                    margin-right: 0;
+                }
+                .motherdiv-card .card {
+                    margin-bottom: 1rem;
+                }
+            }
+            .team:hover{
+                background-color: black !important;
+            }
+            .heart:hover{
+                content: url(image/mdi--heart\ \(1\).svg);
+            }
+            @media (max-width: 991px) {
+                .search-box input {
+                    width: 20vw;
+                }
+                .mother-div h1 {
+                    font-size: 32px !important;
+                }
+                .footer1 {
+                    margin-left: 1rem !important;
+                    margin-right: 1rem !important;
+                    justify-content: center !important;
+                    flex-direction: column;
+                    align-items: center;
+                    padding: 20px 15px;
+                }
+                .footer1 > div,
+                .footer1 > a {
+                    text-align: center;
+                }
+                .line-mid {
+                    justify-content: center;
+                }
+            }
+
+        </style>
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg d-flex justify-content-between bg-white" style="height: 70px;">
+            <div class="d-flex" style="margin-right: auto;">
+                        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarlinks">
+                        <img src="ic--twotone-menu (1).svg" alt="" width="30px" class=" d-md-block">
+                    </button>
+                        <a href="" class="navbar-brand p-3"><img src="Dribbble-Logo.jpg" alt="" width="100px"></a>
+
+                    </div>
+                    
+                    
+                    <button class="btn btn-lg btn-dark rounded-pill d-md-none p-2 fw-medium"><a href="login.html" style="text-decoration: none;" class="text-white">Log in</a></button>
+            <div class="collapse navbar-collapse bg-white" id="navbarlinks">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link p-3 fw-medium dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Explore</a>
+                        <div class="dropdown-menu rounded-3 exploredrop">
+                            <a class="dropdown-item fw-bold" href="#"><img src="uil--arrow-growth.svg" width="30px" alt=""> Popular</a>
+                            <a class="dropdown-item fw-bold" href="#"> <img src="streamline-ultimate--reward-stars-2.svg" width="30px" alt=""> New and Noteworthy</a>
+                            <hr class="dropdown-divider w-75 ms-4">
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Product Design</a>
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Web Design</a>
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Animation</a>
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Branding</a>
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Illustration</a>
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Mobile</a>
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Typography</a>
+                            <a class="dropdown-item fw-medium text-secondary" href="#">Print</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link p-3 fw-medium dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Hire talent</a>
+                        <div class="dropdown-menu rounded-3 p-5 exploredrop">
+                            <div class="d-md-flex">
+                                <a href="" class="dropdown-item fw-medium d-flex">
+                                    <div class="m-3">
+                                        <img src="fluent--document-one-page-sparkle-24-regular.svg" width="30px" alt="">
+                                    </div>
+                                    <div class="">
+                                        <p class="text-secondary fw-bold">
+                                            Start a Project Brief</p>
+                                        <p class="text-secondary fw-medium">Get instant recommendations</p>
+                                    </div>
+                                </a>
+                                <a href="" class="dropdown-item fw-medium d-flex">
+                                    <div class="m-3">
+                                        <img src="lucide--tag.svg" width="30px" alt="">   
+                                    </div>
+                                    <div class="">
+                                        <p class="text-secondary fw-bold">Explore Services</p>
+                                        <p class="text-secondary fw-medium">Hire quickly with pre-packaged services</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="d-md-flex">
+                                <a href="" class="dropdown-item fw-medium d-flex">
+                                    <div class="m-3">
+                                        <img src="iconamoon--search-thin.svg" width="30px" alt="">
+                                        
+                                    </div><div class="">
+                                        <p class="text-secondary fw-bold">Browse Profiles</p>
+                                        <p class="text-secondary fw-medium">Find and message talent directly</p>
+                                    </div>
+                                </a>
+                                <a href="" class="dropdown-item fw-medium d-flex">
+                                    <div class="m-3">
+                                        <img src="cuida--pin-outline.svg" width="30px" alt="">
+                                    </div>
+                                    <div class="">
+                                        <p class="text-secondary fw-bold">Post a Full-Time job</p>
+                                        <p class="text-secondary fw-medium">Reach designers loooking for fulltime roles</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <hr class="dropdown-divider w-100">
+                            <a class="dropdown-item fw-medium text-secondary" href="#"><img src="tabler--book.svg" width="30px" alt=""> Learn more about how hiring works on dribble <img src="uil--arrow-right.svg" width="15px" alt=""></a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link p-3 fw-medium dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Get Hired</a>
+                        <div class="dropdown-menu rounded-3 hiredorp p-4">
+                            <div class=" d-flex">
+                                <div class="">
+                                    <a href="" class="dropdown-item fw-medium d-flex">
+                                        <div class="m-2">
+                                            <img src="fluent--document-one-page-sparkle-24-regular.svg" width="30px" alt="">
+                                        </div>
+                                        <div class="">
+                                            <p class="text-secondary fw-bold">Project Briefs</p>
+                                            <p class="text-secondary fw-medium">Browse open client project Briefs</p>
+                                        </div>
+                                    </a>
+                                    <a href="" class="dropdown-item fw-medium d-flex">
+                                        <div class="m-2">
+                                            <img src="carbon--document.svg" width="30px" alt="">                  
+                                        </div>
+                                        <div class="">
+                                            <p class="text-secondary fw-bold">Explore Services</p>
+                                            <p class="text-secondary fw-medium">Hire quickly with pre-packaged services</p>
+                                        </div>
+                                    </a>
+                                    <a href="" class="dropdown-item fw-medium d-flex">
+                                        <div class="m-2">
+                                            <img src="tabler--briefcase.svg" width="30px" alt="">                  
+                                        </div>
+                                        <div class="">
+                                            <p class="text-secondary fw-bold">Post a Full-Time job</p>
+                                            <p class="text-secondary fw-medium">Reach designers loookinf for fulltime roles</p>
+                                        </div>
+                                    </a>
+                                    <hr class="dropdown-divider w-100">
+                                    <a class="dropdown-item fw-medium text-secondary" href="#"><img src="carbon--dog-walker.svg" width=" 30px" alt=""> Learn more about how hiring works on dribble <img src="uil--arrow-right.svg" width="15px" alt=""></a>
+                                </div>
+    
+                                    <div class="">
+                                        <a href="" class="fw-bold dropdown-link">Upgrade to Pro  <img src="uil--arrow-right.svg" width="30px" alt=""></a>
+                                        <a href="" class="fw-bold dropdown-link">Advertise with us <img src="uil--arrow-right.svg" width="30px" alt=""></a>
+                                    </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link p-3 fw-medium dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Community</a>
+                        <div class="dropdown-menu rounded-3 hiredorp p-4">
+                                    <a href="blog.html" class="dropdown-item fw-medium d-flex">
+                                        <div class="m-3">
+                                            <img src="fluent--document-one-page-sparkle-24-regular.svg" width="30px" alt="">
+                                        </div>
+                                        <div class="">
+                                            <p class="text-secondary fw-bold">Blog</p>
+                                            <p class="text-secondary fw-medium">Design inspiration, stories, and tips</p>
+                                        </div>
+                                    </a>
+                                    <a href="" class="dropdown-item fw-medium d-flex">
+                                        <div class="m-3">
+                                            <img src="mdi-light--trophy.svg" width="30px" alt="">
+                                        </div>
+                                        <div class="">
+                                            <p class="text-secondary fw-bold">Playoffs</p>
+                                            <p class="text-secondary fw-medium">join creatives challenges and show your skills</p>
+                                        </div>
+                                    </a>
+                                    <a href="" class="dropdown-item fw-medium d-flex">
+                                        <div class="m-3">
+                                            <img src="tabler--help-hexagon.svg" width="30px" alt="">
+                                        </div>
+                                        <div class="">
+                                            <p class="text-secondary fw-bold">Help Center</p>
+                                            <p class="text-secondary fw-medium">Get quick answers and learn how to use dribbble</p>
+                                        </div>
+                                    </a>
+                                    <hr class="dropdown-divider w-100">
+                                    <a class="dropdown-item fw-medium text-secondary">Follow Us <img src="proicons--instagram.svg" width="20px" class="ms-3" alt=""> <img src="codicon--twitter.svg" width="20px" class="ms-3" alt=""> <img src="mdi--pinterest.svg" width="20px" class="ms-3" alt=""> <img src="line-md--youtube.svg" width="20px" class="ms-3" alt=""> <img src="ic--sharp-tiktok.svg" width="20px" class="ms-3" alt=""> <img src="mage--threads-square.svg" width="20px" class="ms-3" alt=""></a>
+                                </div>
+    
+                    </li>
+                </ul>
+            </div>
+            <div class="p-3">
+            <button class="sign btn d-none d-lg-inline btn-transparent p-2 border border-0 p-3 fw-bold fs-5"><a href="signup.html" style="text-decoration: none;" class="text-black">sign up</a></button>
+            <button class="get btn btn-lg btn-dark rounded-pill p-3 fw-medium d-none d-lg-inline"><a href="login.html" style="text-decoration: none;" class="text-white">Log in</a></button>
+            </div>
+    </nav>
+
+    <div class="mother-div ms-5 d-flex justify-content-center" style="margin-left: auto; margin-right: auto; max-width: 100%; padding: 0 1rem;">
+        <div class="left w-md-100">
+            <div class="w-100">
+                <h1 style="font-size: 60px;">Discover the World’s Top Designers</h1>
+                <span class="mt-4">Explore work from the most talented and accomplished designers ready to take on your next project.</span>
+            </div>
+            <div class="mt-4 w-md-100">
+                <!-- icon shift -->
+                <input type="radio" name="tab" id="shots" checked>
+                <input type="radio" name="tab" id="designers">
+                <input type="radio" name="tab" id="services">
+
+                <div class="tabs d-flex justify-content-center justify-content-lg-start gap-2 mb-3" style="z-index: 100;">
+                    <label for="shots" class="rounded-pill d-flex gap-2">
+                        <img src="lucide--tag.svg" alt="" width="20px" class="my-auto mx-1"> Shots
+                    </label>
+                    <label for="designers" class="rounded-pill d-flex gap-2">
+                        <img src="octicon--people-24.svg" alt="" width="20px" class="my-auto mx-1"> Designers
+                    </label>
+                    <label for="services" class="rounded-pill d-flex gap-2">
+                        <img src="solar--book-outline.svg" alt="" width="20px" class="my-auto mx-1"> Services
+                    </label>
+                </div>
+
+                <div class="search-box w-100 mb-4">
+                    <input type="text" id="internal" placeholder=" what type of business are you intrested in?">
+                    
+                    <button class="search-btn p-2 rounded-circle"><a href=""><img src="iconamoon--search-thin.svg" alt=""></a></button>
+                </div>
+
+                <div class="subtexts w-100" style="overflow: hidden;">
+                    <div class="sub shots-sub">
+                        <b class="fw-bold text-black">Popular:</b>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Dashboard</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Landing page</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">e-commerce</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Logo</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Card</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Icons</a></span>
+
+                    </div>
+
+                    <div class="sub designers-sub">
+                        <b class="fw-bold text-black">Popular:</b>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">App design</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Landing page</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">web design</a></span>
+                         <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Dashboard</a></span>
+                          <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Logo design</a></span>
+                    </div>
+                     <div class="sub services-sub">
+                        <b class="fw-bold text-black">Popular:</b>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Branding</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">logo design</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Mobile app</a></span>
+                        <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Illustration</a></span>
+                         <span class="px-1 px-lg-2 py-1 bg-light-subtle rounded-pill text-black border border-black-subtle" style="margin-right: 10px; font-size: small; font-weight: 200;"><a href="" style="text-decoration: none; color: black;">Animation</a></span>
+                     </div>
+                </div>
+                   
+            </div>
+        </div>
+        <!-- video caurousel -->
+        <div class="right w-100 d-none d-lg-block">
+        <div class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-inner w-75 mx-auto rounded-5" style="height: 80vh;">
+            <div class="carousel-item active" data-bs-interval="6000">
+                <video src="dribble video.mp4" autoplay loop muted></video>
+                <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width: 30%;">
+                    <img src="d-1.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Benjamin Zehrfeidt</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="2nd.mp4" autoplay loop muted width="700px"  ></video>
+                <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width: 30%;">
+                    <img src="d-2.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Angelica Ceborska</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="3rd.mp4" autoplay loop muted width="700px" ></video>
+               <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width:auto;">
+                    <img src="d-4 - Copy.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Rhox</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="4th - Copy.mp4" autoplay loop muted width="700px"  ></video>
+                <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width: 30%;">
+                    <img src="d-4 - Copy.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Wegrow</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="5th - Copy.mp4" autoplay loop muted width="700px" ></video>
+                <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width: 30%;">
+                    <img src="d-5 - Copy.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Digcy</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="6th - Copy.mp4" autoplay loop width="700px"></video>
+                <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width: 30%;">
+                    <img src="d-6 - Copy.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Veerie Pieters</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="7th - Copy.mp4" autoplay loop muted width="700px"  ></video>
+                <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width: 30%;">
+                    <img src="d-7 - Copy.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Rare R&D</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="8th - Copy.mp4" autoplay loop muted width="700px" ></video>
+                <div class="carousel-caption d-flex justify-content-center align-items-centerz bg-white rounded-pill px-1 py-1" style="margin-bottom: 110px; margin-left:280px; width: 30%;">
+                    <img src="d-8 - Copy.webp" width="20px" class="rounded-circle" alt="">
+                    <span class="text-dark text-center unded-pill">Andrii Pryvedebets</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="9th - Copy.mp4" autoplay loop muted width="700px"  ></video>
+                <div class="carousel-caption text-start">
+                    <span class="text-light">Henry</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="10th.mp4" autoplay loop muted width="700px" ></video>
+                <div class="carousel-caption text-start">
+                    <span class="text-light">Henry</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="11th.mp4" autoplay loop muted width="700px"></video>
+                <div class="carousel-caption text-start">
+                    <span class="text-light">Henry</span>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <video src="12th.mp4" autoplay loop muted width="700px" ></video>
+                <div class="carousel-caption text-start">
+                    <span class="text-light">Henry</span>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+    
+
+
+    <div class="container-fluid rounded-4 bg-secondary-subtle d-md-flex align-items-center gap-4 my-4 py-4" style="width: 90vw; max-width: calc(100vw - 2rem); margin-left: auto; margin-right: auto;">
+        <div class="hiring rounded-pill bg-white py-2 px-4">
+            <a href="" class="text-black" style="text-decoration: none;"><img src="mdi--stars-outline.svg" alt=""> Hiring for a project?</a>
+            <div class="hiring-badge text-light rounded-pill fw-bold">NEW</div>
+        </div> 
+            <a href="" class="text-black" style="text-decoration: none;">Generate a brief with AI, instantly connect with recommended top talent, and receive proposals within minutes.</a>
+    </div>
+
+    <div class="container-fluid d-flex w-100 justify-content-around align-items-center">
+        <div class="px-4">
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <div class="rounded-3 border border-1 px-3 fs-6">
+                        <a href="" class="nav-link dropdown-toggle fw-medium" role="button" data-bs-toggle="dropdown">Popular</a>
+                    </div>
+                    <div class="dropdown-menu rounded-3 shots-drop">
+                        <a href="" class="dropdown-item fw-bold">Popular</a>
+                        <a href="" class="dropdown-item">News & Noteworthy</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="over d-flex gap-4 " style="width: 50vw;">
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Discover</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Animation</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Branding</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Illustration</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Mobile</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Print</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">product&nbsp;design</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Typography</a>
+            <a href="" class="text-black fw-medium" style="text-decoration: none; font-size: smaller;">Web&nbsp;Design</a>
+        </div>
+        <div class="rounded-pill py-1 px-3 mx-2 border border-1 fw-madium">
+            <img src="cuida--filter-outline.svg" alt="">&nbsp;Filters
+        </div>
+    </div>
+
+<!-- cards -->
+    <div class="motherdiv-card mt-3">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-7 - Copy.webp" class="card-img-top "  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Startup Brandin... </span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-1 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Ramotion</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-2.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Smart app funds </span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-2 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Emote</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-3.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Radio</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+            
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-3 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Geex Arts</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-4 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Onlytool Brandi... </span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-4 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Afterglow</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-6 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light "> Healthcare Mob...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-5 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Purrweb U...</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-8 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Xymera: AI Drug...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-6 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Samuel Oktavi...</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-9 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Onboarding scr...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+            
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-7 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Outcrowd</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-10 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Serenity-Hotel... </span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-8 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Korsa</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 3RD ROW -->
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-11 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light "> Ovial code  interface</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-9 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">FANCY</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-12 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Xymera: AI Drug...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-10 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Outward</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-14 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Nebula analytic...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+            
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p-11 - Copy - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Layo</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-15 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Visual animatio... </span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p12 - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Vedant hegde</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 4th row -->
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-16 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light "> Simple Outdoor...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p13 - Copy.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Catur Argi</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-17 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Architectutre Co...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p14.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">OnPoint Stud...</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-18 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Bird logo collect...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+            
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p15.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Dalibor Pajic</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-19 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Music streamin... </span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p16.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Bato</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 5th row -->
+         <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-20 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light "> Simple Outdoor...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p17.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Zein's studio</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-22 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Outdoor camping...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p18.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Musemind</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-23 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Letter M arrow</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+            
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p19.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Fahim Khan</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-24 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Music streamin... </span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p20.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Lucian Radu</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-25 - Copy.webp" class="card-img-top" alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light "> Simple Outdoor...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p21.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Zein's studio</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">PRO</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-12">
+                <div class="card">
+                    <div class="position-relative">
+                        <img src="d-26 - Copy.webp" class="card-img-top"  alt="...">
+                    <div class="overlay d-flex justify-content-center align-items-end pb-4"> <span class="text-light ">Outdoor camping...</span>
+
+                    <span class="rounded-circle bg-white p-1 ms-2"><img src="material-symbols--bookmark-outline.svg" width="20px" alt=""></span>
+
+                    <span class="rounded-circle bg-white ms-3 p-1"><img src="mdi--heart.svg" width="20px" alt=""></span>
+                    </div>
+                    </div>
+                    
+                    <div class="card-body d-flex align-items-center justify-content-between gap-2" style="margin-left: -15px;">
+                        <div class="">
+                            <img src="p22.webp" width="20px" alt="">
+                            <span  class="fw-medium" style="font-size: 14px;">Gleb Kuznets...</span>
+                            <span class="team bg-secondary-subtle fw-medium text-white rounded-2 p-1" style="font-size: 10px;">TEAM</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ms-5 text-secondary" style="font-size: 12px;"><img src="mdi--heart.svg" alt="" class="heart" width="15px">&nbsp;74</span>
+                            <span class="text-secondary" style="font-size: 12px;"><img src="weui--eyes-on-filled.svg" alt="" style="opacity: 0.4;" width="15px">&nbsp;3.2k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="image-animation mt-5">
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <img src="mobile.webp" alt="">
+                <img src="branding.webp" alt="">
+                <img src="topography.webp" alt="">
+                <img src="web design.webp" alt="">
+                <img src="animation.webp" alt="">
+                <img src="product design.webp" alt="">
+                <img src="illustration.webp" alt="">
+                <img src="print.webp" alt="">
+            </div>
+        </div>
+    </div>
+
+
+   <div class="footer1 my-5 d-md-flex justify-content-around align-items-center" style="align-items: center; margin-left: 1.5rem; margin-right: 1.5rem;">
+    <a href="index.html"><img src="image/Dribbble-Logo-removebg-preview.png" alt="" width="100px"></a>
+    <div class="line-mid d-flex gap-3">
+        <a href="" class="text-black" style="text-decoration: none;">For designers</a>
+        <a href="" class="text-black" style="text-decoration: none;">Hire talent</a>
+        <a href="" class="text-black" style="text-decoration: none;">Inspiration</a>
+        <a href="" class="text-black" style="text-decoration: none;">Advertising</a>
+        <a href="" class="text-black" style="text-decoration: none;">Blog</a>
+        <a href="" class="text-black" style="text-decoration: none;">About</a>
+        <a href="" class="text-black" style="text-decoration: none;">Careers</a>
+        <a href="" class="text-black" style="text-decoration: none;">Support</a>
+    </div>
+    <div class="d-flex gap-3">
+        <img src="image/devicon--twitter.svg" alt="" width="20px">
+        <img src="image/mdi--facebook.svg" alt="" width="20px">
+        <img src="image/proicons--instagram.svg" alt="" width="20px">
+        <img src="image/akar-icons--pinterest-fill.svg" alt="" width="20px">
+    </div>
+</div>
+
+<div class="footer1 my-5 d-flex justify-content-between align-items-center" style="margin-left: 1.5rem; margin-right: 1.5rem;">
+    <div class="d-flex gap-3">
+        <a href="" class="text-secondary" style="text-decoration: none;"><img src="" alt="">2025 Dribbble</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Terms</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Privacy</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Cookies</a>
+    </div>
+    <div class="d-flex gap-3">
+        <a href="" class="text-secondary" style="text-decoration: none;">Jobs</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Designers</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Freelancers</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Tags</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Places</a>
+        <a href="" class="text-secondary" style="text-decoration: none;">Resources</a>
+    </div>
+</div>
+
+     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+</html>
